@@ -1,53 +1,23 @@
-/**
- * OOPSBanner application that displays a banner using ASCII art.
- * Demonstrates inner static classes, encapsulation, and modular design.
- */
 public class OOPSBanner {
 
-    /**
-     * Inner static class that maps a character to its ASCII art pattern.
-     * Encapsulates character and pattern data with immutable state via getters.
-     */
     static class CharacterPatternMap {
         private final Character character;
         private final String[] pattern;
 
-        /**
-         * Constructs a CharacterPatternMap with a given character and its pattern.
-         *
-         * @param character the character this map represents
-         * @param pattern   the 7-line ASCII art pattern for the character
-         */
         CharacterPatternMap(Character character, String[] pattern) {
             this.character = character;
             this.pattern = pattern;
         }
 
-        /**
-         * Returns the character this map represents.
-         *
-         * @return the mapped character
-         */
         public Character getCharacter() {
             return character;
         }
 
-        /**
-         * Returns the ASCII art pattern for this character.
-         *
-         * @return the 7-line pattern array
-         */
         public String[] getPattern() {
             return pattern;
         }
     }
 
-    /**
-     * Creates and returns an array of CharacterPatternMap objects
-     * for letters O, P, S, and space.
-     *
-     * @return array of CharacterPatternMap objects
-     */
     public static CharacterPatternMap[] createCharacterPatternMaps() {
         CharacterPatternMap[] characterPatternMap = new CharacterPatternMap[4];
 
@@ -94,14 +64,6 @@ public class OOPSBanner {
         return characterPatternMap;
     }
 
-    /**
-     * Retrieves the ASCII art pattern for the given character
-     * by searching through the CharacterPatternMap array.
-     *
-     * @param ch       the character to look up
-     * @param charMaps the array of CharacterPatternMap objects to search
-     * @return the pattern array for the matched character, or null if not found
-     */
     public static String[] getCharacterPattern(char ch, CharacterPatternMap[] charMaps) {
         for (CharacterPatternMap map : charMaps) {
             if (map.getCharacter() == ch) {
@@ -111,13 +73,6 @@ public class OOPSBanner {
         return null;
     }
 
-    /**
-     * Prints the full ASCII art banner for the given message
-     * by assembling each row across all characters using StringBuilder.
-     *
-     * @param message  the string message to render as a banner
-     * @param charMaps the array of CharacterPatternMap objects used for lookup
-     */
     public static void printMessage(String message, CharacterPatternMap[] charMaps) {
         for (int line = 0; line < 7; line++) {
             StringBuilder sb = new StringBuilder();
@@ -133,12 +88,6 @@ public class OOPSBanner {
             System.out.println(sb.toString());
         }
     }
-
-    /**
-     * Entry point of the OOPSBanner application.
-     *
-     * @param args command-line arguments (not used)
-     */
     public static void main(String[] args) {
         System.out.println("Welcome to OOPSBanner application");
         CharacterPatternMap[] charMaps = createCharacterPatternMaps();
